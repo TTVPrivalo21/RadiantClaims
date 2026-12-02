@@ -1,0 +1,543 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║                   RadiantClaims — gui.yml                    ║
+# ╚══════════════════════════════════════════════════════════════╝
+# Títulos, botones (material, name, lore con %placeholders%) y textos de todas las GUIs.
+
+filler: "GREEN_STAINED_GLASS_PANE"
+inner-filler: "BLACK_STAINED_GLASS_PANE"
+click-sound: "ui.button.click:0.5:1.3"
+# Segundos para responder en el chat (renombrar, añadir, bloquear, filtrar).
+prompt-timeout: 60
+# Cantidad que entrega el catálogo de admin con shift + clic.
+catalog-stack: 16
+chunk-claim-material: "GRASS_BLOCK"
+
+roles:
+  visitor: "<gray>Visitante"
+  member: "<#A7F3D0>Miembro"
+  officer: "<#34D399>Oficial"
+  co_owner: "<#10B981>Co-dueño"
+  owner: "<gradient:#10B981:#34D399>Dueño</gradient>"
+
+states:
+  enabled: "<#34D399>● Activado"
+  disabled: "<#EF4444>● Desactivado"
+  online: "<#34D399>● Conectado"
+  offline: "<gray>● Desconectado"
+
+types:
+  block: "Bloque protector"
+  chunk: "Chunks"
+
+# Líneas añadidas a cada flag en su menú.
+flag-lore:
+  - ""
+  - "<gray>Estado: %state%"
+  - "<gray>Lo cambia: %role% <gray>o superior"
+  - ""
+  - "<#34D399>▸ <gray>Clic para alternar"
+
+# Qué protege cada bloque (lore de la tienda, %protections%).
+shop-protections:
+  - "<#34D399>✔ <gray>Bloques, cofres, hornos y barriles"
+  - "<#34D399>✔ <gray>Puertas, botones y palancas"
+  - "<#34D399>✔ <gray>Animales, marcos y armor stands"
+  - "<#34D399>✔ <gray>Explosiones, fuego y líquidos externos"
+  - "<#34D399>✔ <gray>Pistones y pisoteo de cultivos"
+
+titles:
+  claim: "<gradient:#10B981:#34D399><bold>%name%</bold></gradient> <dark_gray>#%id%"
+  claim-admin: "<#EF4444>[Admin]</#EF4444> <gradient:#10B981:#34D399>%name%</gradient> <dark_gray>#%id%"
+  members: "<gradient:#10B981:#34D399>Miembros</gradient> <dark_gray>(%count%)"
+  banned: "<gradient:#10B981:#34D399>Bloqueados</gradient> <dark_gray>(%count%)"
+  flags: "<gradient:#10B981:#34D399>Flags</gradient> <dark_gray>· %name%"
+  my-claims: "<gradient:#10B981:#34D399>Mis terrenos</gradient> <dark_gray>(%count%)"
+  shop: "<gradient:#10B981:#34D399><bold>Tienda de Protecciones</bold></gradient>"
+  chunk-map: "<gradient:#10B981:#34D399>Mapa de chunks</gradient> <dark_gray>(%x%, %z%)"
+  confirm-upgrade: "<#10B981>¿Mejorar a %next%?"
+  confirm-remove: "<#EF4444>¿Eliminar %name%?"
+  confirm-purchase: "<#10B981>¿Comprar %tier%?"
+  confirm-delete: "<#EF4444>¿Eliminar terreno #%id%?"
+  confirm-purge: "<#EF4444>¿Purgar %count% terreno(s)?"
+  pick-player: "<gradient:#10B981:#34D399>Entregar %tier% a...</gradient>"
+  admin: "<gradient:#10B981:#34D399><bold>RadiantClaims · Admin</bold></gradient>"
+  admin-browser: "<gradient:#10B981:#34D399>Terrenos del servidor</gradient> <dark_gray>(%count%)"
+  admin-catalog: "<gradient:#10B981:#34D399>Catálogo de protectores</gradient>"
+  admin-maintenance: "<gradient:#10B981:#34D399>Mantenimiento y purga</gradient>"
+  purge-preview: "<gradient:#10B981:#34D399>Inactivos ≥ %days% días</gradient>"
+
+items:
+  # ── comunes ──
+  previous:
+    material: ARROW
+    name: "<#34D399>◀ Página anterior"
+    lore: ["<gray>Página %page% de %pages%"]
+  next:
+    material: ARROW
+    name: "<#34D399>Página siguiente ▶"
+    lore: ["<gray>Página %page% de %pages%"]
+  back:
+    material: SPECTRAL_ARROW
+    name: "<#A7F3D0>← Volver"
+    lore: []
+  close:
+    material: BARRIER
+    name: "<#EF4444>Cerrar"
+    lore: []
+  empty:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "<gray>No hay nada que mostrar"
+    lore: []
+  confirm:
+    material: LIME_CONCRETE
+    name: "<#34D399><bold>Confirmar</bold>"
+    lore: ["<gray>Clic para continuar"]
+  cancel:
+    material: RED_CONCRETE
+    name: "<#EF4444><bold>Cancelar</bold>"
+    lore: ["<gray>Volver sin cambios"]
+
+  # ── menú del terreno ──
+  info:
+    material: GRASS_BLOCK
+    name: "<gradient:#10B981:#34D399><bold>%name%</bold></gradient>"
+    lore:
+      - "<gray>ID: <#A7F3D0>#%id%"
+      - "<gray>Dueño: <#A7F3D0>%owner%"
+      - "<gray>Tu rol: %role%"
+      - "<gray>Mundo: <#A7F3D0>%world%"
+      - "<gray>Coordenadas: <#A7F3D0>%x%, %y%, %z%"
+      - "<gray>Tipo: <#A7F3D0>%type%"
+      - "<gray>Nivel: <#34D399>%tier%"
+      - "<gray>Tamaño: <#A7F3D0>%size%"
+      - "<gray>Miembros: <#A7F3D0>%members%</#A7F3D0> <dark_gray>· <gray>Bloqueados: <#A7F3D0>%banned%"
+  members:
+    material: PLAYER_HEAD
+    name: "<#34D399><bold>Miembros</bold>"
+    lore:
+      - "<gray>%members% miembro(s)"
+      - ""
+      - "<gray>Añade jugadores, sube o baja"
+      - "<gray>su rol y expúlsalos."
+      - ""
+      - "<#34D399>▸ <gray>Clic para abrir"
+  banned:
+    material: IRON_BARS
+    name: "<#34D399><bold>Bloqueados</bold>"
+    lore:
+      - "<gray>%banned% jugador(es) sin acceso"
+      - ""
+      - "<gray>No pueden entrar: se les empuja"
+      - "<gray>suavemente fuera del borde."
+      - ""
+      - "<#34D399>▸ <gray>Clic para gestionar <dark_gray>(Co-dueño)"
+  flags:
+    material: WHITE_BANNER
+    name: "<#34D399><bold>Flags</bold>"
+    lore:
+      - "<gray>PvP, explosiones, fuego, mobs,"
+      - "<gray>contenedores, puertas, redstone..."
+      - ""
+      - "<#34D399>▸ <gray>Clic para configurar"
+  upgrade:
+    material: EXPERIENCE_BOTTLE
+    name: "<#34D399><bold>Mejorar a %next%</bold>"
+    lore:
+      - "<gray>Nivel actual: <#A7F3D0>%current%"
+      - "<gray>Nuevo tamaño: <#A7F3D0>%size%"
+      - "<gray>Coste: <#A7F3D0>%price%"
+      - ""
+      - "<gray>Conserva miembros, roles, nombre,"
+      - "<gray>punto de aparición y flags."
+      - ""
+      - "<#34D399>▸ <gray>Clic para mejorar <dark_gray>(Co-dueño)"
+  upgrade-max:
+    material: NETHER_STAR
+    name: "<#A7F3D0><bold>Nivel máximo</bold>"
+    lore: ["<gray>Este terreno no puede mejorarse más."]
+  upgrade-unavailable:
+    material: GRAY_DYE
+    name: "<gray><bold>Mejora no disponible</bold>"
+    lore:
+      - "<gray>Los terrenos por chunks crecen"
+      - "<gray>reclamando chunks con <#A7F3D0>/claim chunk</#A7F3D0>."
+  view:
+    material: SPYGLASS
+    name: "<#34D399><bold>Ver bordes</bold>"
+    lore:
+      - "<gray>Muestra el perímetro con partículas"
+      - "<gray>y marcadores en las esquinas."
+      - ""
+      - "<#34D399>▸ <gray>Clic para mostrar"
+  hologram:
+    material: NAME_TAG
+    name: "<#34D399><bold>Holograma</bold>"
+    lore:
+      - "<gray>Estado: %state%"
+      - ""
+      - "<#34D399>▸ <gray>Clic para mostrar/ocultar <dark_gray>(Co-dueño)"
+  shop:
+    material: EMERALD
+    name: "<#34D399><bold>Tienda de Protecciones</bold>"
+    lore:
+      - "<gray>Compra bloques de protección."
+      - ""
+      - "<#34D399>▸ <gray>Clic para abrir"
+  shop-disabled:
+    material: GRAY_DYE
+    name: "<gray><bold>Tienda desactivada</bold>"
+    lore: ["<gray>El servidor ha desactivado la tienda."]
+  my-claims:
+    material: FILLED_MAP
+    name: "<#34D399><bold>Mis terrenos</bold>"
+    lore:
+      - "<gray>Todos tus terrenos y aquellos"
+      - "<gray>donde eres miembro."
+      - ""
+      - "<#34D399>▸ <gray>Clic para abrir"
+  rename:
+    material: WRITABLE_BOOK
+    name: "<#34D399><bold>Renombrar</bold>"
+    lore:
+      - "<gray>Nombre actual: <#A7F3D0>%name%"
+      - ""
+      - "<#34D399>▸ <gray>Clic y escribe en el chat <dark_gray>(Co-dueño)"
+  home:
+    material: RED_BED
+    name: "<#34D399><bold>Punto de aparición</bold>"
+    lore:
+      - "<#34D399>▸ <gray>Clic izquierdo: teletransportarse"
+      - "<#34D399>▸ <gray>Clic derecho: fijarlo aquí <dark_gray>(Co-dueño)"
+  chunk-map:
+    material: MAP
+    name: "<#34D399><bold>Mapa de chunks</bold>"
+    lore:
+      - "<gray>Chunks cercanos: libres, tuyos y ajenos."
+      - ""
+      - "<#34D399>▸ <gray>Clic para abrir"
+  set-owner:
+    material: GOLDEN_HELMET
+    name: "<#EF4444><bold>[Admin] Cambiar dueño</bold>"
+    lore:
+      - "<gray>Dueño actual: <#A7F3D0>%owner%"
+      - ""
+      - "<#34D399>▸ <gray>Clic y escribe el nuevo dueño"
+  remove:
+    material: LAVA_BUCKET
+    name: "<#EF4444><bold>Recoger / Eliminar terreno</bold>"
+    lore:
+      - "<gray>Elimina el terreno y devuelve"
+      - "<gray>el bloque protector al dueño."
+      - ""
+      - "<#EF4444>▸ <gray>Clic para confirmar <dark_gray>(Dueño)"
+  remove-confirm:
+    material: LAVA_BUCKET
+    name: "<#EF4444><bold>Eliminar %name%</bold>"
+    lore:
+      - "<gray>Se perderán miembros, flags y bloqueos."
+      - "<gray>El bloque <#A7F3D0>%tier%</#A7F3D0> vuelve al dueño."
+  upgrade-confirm:
+    material: EXPERIENCE_BOTTLE
+    name: "<#34D399><bold>%current% → %next%</bold>"
+    lore:
+      - "<gray>Nuevo tamaño: <#A7F3D0>%size%"
+      - "<gray>Coste: <#A7F3D0>%price%"
+
+  # ── miembros y bloqueados ──
+  member:
+    material: PLAYER_HEAD
+    name: "<#A7F3D0>%player%"
+    lore:
+      - "<gray>Rol: %role%"
+      - "%status%"
+      - ""
+      - "<#34D399>▸ <gray>Clic izquierdo: subir rol"
+      - "<#34D399>▸ <gray>Clic derecho: bajar rol"
+      - "<#EF4444>▸ <gray>Shift + clic: expulsar"
+  add-member:
+    material: LIME_DYE
+    name: "<#34D399><bold>Añadir miembro</bold>"
+    lore:
+      - "<gray>Escribe su nombre en el chat."
+      - "<dark_gray>(Oficial o superior)"
+  banned-player:
+    material: PLAYER_HEAD
+    name: "<#EF4444>%player%"
+    lore:
+      - "<gray>No puede entrar en el terreno."
+      - ""
+      - "<#34D399>▸ <gray>Clic para desbloquear"
+  add-ban:
+    material: IRON_BARS
+    name: "<#EF4444><bold>Bloquear jugador</bold>"
+    lore:
+      - "<gray>Escribe su nombre en el chat."
+      - "<dark_gray>(Co-dueño o superior)"
+
+  # ── lista de terrenos ──
+  claim-entry:
+    material: GRASS_BLOCK
+    name: "<gradient:#10B981:#34D399>%name%</gradient> <dark_gray>#%id%"
+    lore:
+      - "<gray>Dueño: <#A7F3D0>%owner%</#A7F3D0> <dark_gray>· <gray>Tu rol: %role%"
+      - "<gray>%world% <#A7F3D0>%x%, %y%, %z%"
+      - "<gray>Nivel: <#34D399>%tier%</#34D399> <dark_gray>· <gray>%size%"
+      - ""
+      - "<#34D399>▸ <gray>Clic izquierdo: teletransportarse"
+      - "<#34D399>▸ <gray>Clic derecho: gestionar"
+  limits:
+    material: BOOK
+    name: "<#34D399><bold>Tus límites</bold>"
+    lore:
+      - "<gray>Terrenos: <#A7F3D0>%owned%</#A7F3D0>/<#A7F3D0>%max%"
+
+  # ── tienda ──
+  balance:
+    material: GOLD_NUGGET
+    name: "<#34D399><bold>Tu saldo</bold>"
+    lore: ["<#A7F3D0>%balance%"]
+  shop-tier:
+    material: STONE
+    name: "%name%"
+    lore:
+      - "<gray>Área: <#A7F3D0>%size%</#A7F3D0> <dark_gray>(X × Y × Z)"
+      - "<gray>Precio: <#A7F3D0>%price%"
+      - "<gray>Permiso: <#A7F3D0>%permission%"
+      - "<gray>Máx. por jugador: <#A7F3D0>%limit%"
+      - "%status%"
+      - ""
+      - "%protections%"
+      - ""
+      - "<#34D399>▸ <gray>Clic izquierdo: comprar"
+      - "<#34D399>▸ <gray>Clic derecho: vista previa"
+  purchase-confirm:
+    material: STONE
+    name: "<#34D399><bold>Comprar %tier%</bold>"
+    lore:
+      - "<gray>Área: <#A7F3D0>%size%"
+      - "<gray>Precio: <#A7F3D0>%price%"
+
+  # ── mapa de chunks ──
+  map-legend:
+    material: COMPASS
+    name: "<#34D399><bold>Mapa de chunks</bold>"
+    lore:
+      - "<gray>Tus chunks: <#A7F3D0>%chunks%</#A7F3D0>/<#A7F3D0>%max%"
+      - "<gray>Norte arriba. Clic izquierdo en un chunk"
+      - "<gray>libre para reclamarlo; clic derecho en uno"
+      - "<gray>tuyo para liberarlo."
+  map-wild:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "<gray>Chunk libre <dark_gray>(%x%, %z%)"
+    lore: ["<#34D399>▸ <gray>Clic izquierdo: reclamar"]
+  map-wild-here:
+    material: YELLOW_STAINED_GLASS_PANE
+    name: "<gray>Chunk libre <dark_gray>(%x%, %z%)"
+    lore: ["%here%", "<#34D399>▸ <gray>Clic izquierdo: reclamar"]
+  map-own:
+    material: LIME_STAINED_GLASS_PANE
+    name: "<#10B981>%name% <dark_gray>(%x%, %z%)"
+    lore: ["<gray>Tuyo", "<#34D399>▸ <gray>Clic derecho: liberar (chunks)"]
+  map-own-here:
+    material: YELLOW_STAINED_GLASS_PANE
+    name: "<#10B981>%name% <dark_gray>(%x%, %z%)"
+    lore: ["%here%", "<gray>Tuyo", "<#34D399>▸ <gray>Clic derecho: liberar (chunks)"]
+  map-member:
+    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    name: "<#34D399>%name% <dark_gray>(%x%, %z%)"
+    lore: ["<gray>Dueño: <#A7F3D0>%owner%", "<gray>Eres miembro"]
+  map-member-here:
+    material: YELLOW_STAINED_GLASS_PANE
+    name: "<#34D399>%name% <dark_gray>(%x%, %z%)"
+    lore: ["%here%", "<gray>Dueño: <#A7F3D0>%owner%", "<gray>Eres miembro"]
+  map-other:
+    material: RED_STAINED_GLASS_PANE
+    name: "<#EF4444>%name% <dark_gray>(%x%, %z%)"
+    lore: ["<gray>Dueño: <#A7F3D0>%owner%"]
+  map-other-here:
+    material: YELLOW_STAINED_GLASS_PANE
+    name: "<#EF4444>%name% <dark_gray>(%x%, %z%)"
+    lore: ["%here%", "<gray>Dueño: <#A7F3D0>%owner%"]
+
+  # ── admin ──
+  admin-stats:
+    material: BEACON
+    name: "<gradient:#10B981:#34D399><bold>Resumen</bold></gradient>"
+    lore:
+      - "<gray>Terrenos: <#A7F3D0>%claims%</#A7F3D0> <dark_gray>· <gray>Dueños: <#A7F3D0>%owners%"
+      - "<gray>Tienda: %shop%"
+      - "<gray>Purga automática: %auto%"
+      - "<gray>Almacenamiento: <#A7F3D0>%backend%"
+  admin-browser:
+    material: COMPASS
+    name: "<#34D399><bold>Explorador de terrenos</bold>"
+    lore:
+      - "<gray>Todos los terrenos del servidor,"
+      - "<gray>filtrables por jugador, mundo e inactividad."
+      - ""
+      - "<#34D399>▸ <gray>Clic para abrir"
+  admin-catalog:
+    material: CHEST
+    name: "<#34D399><bold>Catálogo de protectores</bold>"
+    lore:
+      - "<gray>Obtén o entrega bloques de protección"
+      - "<gray>y activa/desactiva la tienda."
+      - ""
+      - "<#34D399>▸ <gray>Clic para abrir"
+  admin-maintenance:
+    material: ANVIL
+    name: "<#34D399><bold>Mantenimiento y purga</bold>"
+    lore:
+      - "<gray>Inactivos, purga manual, bypass"
+      - "<gray>y recarga de configuración."
+      - ""
+      - "<#34D399>▸ <gray>Clic para abrir"
+  admin-claim-entry:
+    material: GRASS_BLOCK
+    name: "<gradient:#10B981:#34D399>%name%</gradient> <dark_gray>#%id%"
+    lore:
+      - "<gray>Dueño: <#A7F3D0>%owner%</#A7F3D0> <dark_gray>· <gray>inactivo %inactive% d"
+      - "<gray>%world% <#A7F3D0>%x%, %y%, %z%"
+      - "<gray>Nivel: <#34D399>%tier%</#34D399> <dark_gray>· <gray>%size%"
+      - "<gray>Miembros: <#A7F3D0>%members%"
+      - ""
+      - "<#34D399>▸ <gray>Clic izquierdo: teletransportarse"
+      - "<#34D399>▸ <gray>Clic derecho: editar como admin"
+      - "<#EF4444>▸ <gray>Shift + clic: eliminar"
+  delete-confirm:
+    material: TNT
+    name: "<#EF4444><bold>Eliminar #%id% %name%</bold>"
+    lore:
+      - "<gray>Dueño: <#A7F3D0>%owner%"
+      - "<gray>%world% %x%, %y%, %z%"
+  filter-player:
+    material: PLAYER_HEAD
+    name: "<#34D399><bold>Filtrar por dueño</bold>"
+    lore:
+      - "<gray>Actual: %value%"
+      - ""
+      - "<#34D399>▸ <gray>Clic izquierdo: escribir nombre"
+      - "<#34D399>▸ <gray>Clic derecho: quitar filtro"
+  filter-world:
+    material: GRASS_BLOCK
+    name: "<#34D399><bold>Filtrar por mundo</bold>"
+    lore:
+      - "<gray>Actual: %value%"
+      - ""
+      - "<#34D399>▸ <gray>Clic izquierdo: siguiente mundo"
+      - "<#34D399>▸ <gray>Clic derecho: quitar filtro"
+  filter-inactive:
+    material: CLOCK
+    name: "<#34D399><bold>Solo inactivos</bold>"
+    lore:
+      - "<gray>Dueños sin conectarse ≥ %days% días"
+      - "<gray>Estado: %state%"
+  filter-clear:
+    material: MILK_BUCKET
+    name: "<#A7F3D0><bold>Quitar filtros</bold>"
+    lore: []
+  shop-status:
+    material: EMERALD
+    name: "<#34D399><bold>Tienda de Protecciones</bold>"
+    lore:
+      - "<gray>Estado: %state%"
+      - "<gray>(config.yml → shop.enabled)"
+      - ""
+      - "<#34D399>▸ <gray>Clic para alternar"
+  catalog-tier:
+    material: STONE
+    name: "%name%"
+    lore:
+      - "<gray>Clave: <#A7F3D0>%tier%</#A7F3D0> <dark_gray>· <gray>orden %order%"
+      - "<gray>Área: <#A7F3D0>%size%"
+      - "<gray>Precio: <#A7F3D0>%price%"
+      - "<gray>Permiso: <#A7F3D0>%permission%"
+      - ""
+      - "<#34D399>▸ <gray>Clic izquierdo: obtener 1"
+      - "<#34D399>▸ <gray>Shift + clic: obtener un lote"
+      - "<#34D399>▸ <gray>Clic derecho: entregar a un jugador"
+  pick-player:
+    material: PLAYER_HEAD
+    name: "<#A7F3D0>%player%"
+    lore: ["<#34D399>▸ <gray>Clic para entregar"]
+  days-down:
+    material: RED_DYE
+    name: "<#EF4444><bold>− Días</bold>"
+    lore: ["<gray>Clic: −1 · Clic derecho: −10"]
+  days-up:
+    material: LIME_DYE
+    name: "<#34D399><bold>+ Días</bold>"
+    lore: ["<gray>Clic: +1 · Clic derecho: +10"]
+  purge-days:
+    material: CLOCK
+    name: "<#A7F3D0><bold>Inactividad: %days% días</bold>"
+    lore:
+      - "<gray>Candidatos: <#A7F3D0>%count%</#A7F3D0> terreno(s)"
+      - "<gray>de <#A7F3D0>%owners%</#A7F3D0> jugador(es)"
+  purge-preview:
+    material: SPYGLASS
+    name: "<#34D399><bold>Vista previa</bold>"
+    lore:
+      - "<gray>%count% terreno(s) de %owners% jugador(es)"
+      - "<gray>con ≥ %days% días sin conectarse."
+      - ""
+      - "<#34D399>▸ <gray>Clic para ver la lista"
+  purge-action:
+    material: HOPPER
+    name: "<#34D399><bold>Bloques protectores</bold>"
+    lore:
+      - "<gray>Acción: %action%"
+      - ""
+      - "<#34D399>▸ <gray>Clic para alternar devolver/eliminar"
+  purge-run:
+    material: TNT
+    name: "<#EF4444><bold>Ejecutar purga</bold>"
+    lore:
+      - "<gray>%count% terreno(s) con ≥ %days% días"
+      - "<gray>Acción: %action%"
+      - ""
+      - "<#EF4444>▸ <gray>Clic para confirmar"
+  purge-confirm:
+    material: TNT
+    name: "<#EF4444><bold>Purgar %count% terreno(s)</bold>"
+    lore:
+      - "<gray>Inactivos ≥ %days% días"
+      - "<gray>Acción: %action%"
+      - "<gray>Cada terreno se registra en consola."
+  purge-candidate:
+    material: GRASS_BLOCK
+    name: "<#A7F3D0>%name% <dark_gray>#%id%"
+    lore:
+      - "<gray>Dueño: <#A7F3D0>%owner%"
+      - "<gray>Inactivo: <#EF4444>%days% días"
+      - "<gray>%world% %x%, %y%, %z% · %tier%"
+      - ""
+      - "<#34D399>▸ <gray>Clic para teletransportarse"
+  purge-auto:
+    material: REPEATER
+    name: "<#34D399><bold>Purga automática</bold>"
+    lore:
+      - "<gray>Estado: %state%"
+      - "<gray>Cada %hours% h, inactivos ≥ %days% días"
+      - "<gray>(por defecto desactivada: decide el staff)"
+      - ""
+      - "<#34D399>▸ <gray>Clic para alternar"
+  bypass:
+    material: GOLDEN_SWORD
+    name: "<#34D399><bold>Modo bypass</bold>"
+    lore:
+      - "<gray>Estado: %state%"
+      - "<gray>Ignora todas las protecciones."
+      - "<dark_gray>(radiantclaims.bypass)"
+  reload:
+    material: COMPARATOR
+    name: "<#34D399><bold>Recargar</bold>"
+    lore: ["<gray>Recarga todos los .yml"]
+  storage-info:
+    material: ENDER_CHEST
+    name: "<#34D399><bold>Almacenamiento</bold>"
+    lore:
+      - "<gray>Backend: <#A7F3D0>%backend%"
+      - "<gray>Terrenos: <#A7F3D0>%claims%"
+      - ""
+      - "<#34D399>▸ <gray>Clic para guardar ahora"

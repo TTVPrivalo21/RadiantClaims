@@ -1,0 +1,362 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║                 RadiantClaims — config.yml                   ║
+# ║  Paleta esmeralda: #10B981 · #34D399 · #A7F3D0 (MiniMessage)  ║
+# ╚══════════════════════════════════════════════════════════════╝
+# Duraciones: "30s", "5m", "2h", "1d" o un número de segundos.
+# Las claves nuevas de futuras versiones se añaden solas a este archivo.
+
+storage:
+  # "sqlite" (data/claims.db, recomendado) o "yaml" (data/claims.yml + data/players.yml).
+  # Si SQLite falla al abrir, se usa YAML automáticamente.
+  type: "sqlite"
+  # Cada cuánto se envían los cambios al hilo de guardado (nunca bloquea el servidor).
+  save-interval: "60s"
+
+claims:
+  # Nombre inicial de cada terreno (%player%, %id%).
+  default-name: "Terreno de %player% #%id%"
+  max-name-length: 32
+  # Máximo de miembros por terreno (0 = sin límite).
+  max-members: 0
+  # Distancia mínima (bloques) entre terrenos de dueños distintos.
+  min-gap: 2
+  # Mundos donde no se puede reclamar.
+  disabled-worlds:
+    - "world_the_end"
+  # El dueño puede recoger su bloque rompiéndolo agachado (si no, solo desde la GUI).
+  sneak-break-collects: true
+  # Al transferir, el receptor debe tener hueco en su límite de terrenos.
+  transfer-respects-limits: true
+
+limits:
+  # Terrenos por jugador sin permiso radiantclaims.limit.<n> (radiantclaims.limit.unlimited = sin límite).
+  default-claims: 3
+
+chunks:
+  # Modo chunks: /claim chunk y /unclaim reclaman chunks completos (bedrock a cielo).
+  enabled: true
+  # Chunks por jugador sin permiso radiantclaims.chunks.<n>.
+  max-per-player: 16
+  # Precio por chunk (Vault; ver economy.free-without-vault).
+  price-per-chunk: 250.0
+  # true: se pueden crear grupos de chunks separados (cuentan como terrenos distintos).
+  allow-separate: true
+  # Tamaño del mapa en el chat (/claim map): radio horizontal y vertical en chunks.
+  map-radius-x: 8
+  map-radius-z: 4
+
+shop:
+  # Tienda de Protecciones (/claim shop y botón en /claim). false = desactivada en comando y botón.
+  enabled: true
+  # Pantalla de confirmación antes de cobrar.
+  confirm-purchase: true
+  # Reabrir la tienda tras una compra.
+  reopen-after-purchase: true
+
+economy:
+  # Sin Vault (o sin plugin de economía): true = tienda, mejoras y chunks gratis; false = se bloquean.
+  free-without-vault: true
+  # Símbolo usado solo si no hay Vault y free-without-vault es false.
+  symbol: "$"
+
+purge:
+  # La purga de inactivos la decide el staff: false = solo manual (/claim admin purge o GUI de admin).
+  auto-enabled: false
+  # Si auto-enabled es true: cada cuántas horas se comprueba.
+  check-interval-hours: 24
+  # Días sin conectarse para considerar un terreno inactivo (valor por defecto del comando y la GUI).
+  inactive-days: 30
+  # RETURN = el bloque protector se guarda y se devuelve al dueño cuando vuelva; DELETE = se elimina.
+  action: "RETURN"
+  # Jugadores (nombre o UUID) que nunca se purgan.
+  exempt-players: []
+
+admin:
+  # Al eliminar a la fuerza un terreno (GUI o /claim admin delete) el bloque se devuelve al dueño.
+  force-delete-returns-block: true
+
+teleport:
+  # Espera antes de teletransportarse a un terreno; se cancela al moverse, recibir daño o entrar en combate.
+  warmup: "5s"
+  cooldown: "30s"
+  cancel-on-move: true
+  cancel-on-damage: true
+  # Bloquear el teletransporte en combate (si RadiantPvP está instalado).
+  block-in-combat: true
+  # Los admins se teletransportan al instante y sin cooldown.
+  admin-instant: true
+
+bans:
+  # Fuerza del empujón suave al intentar entrar en un terreno donde estás bloqueado.
+  push-strength: 0.6
+
+entry:
+  # Aviso de entrada/salida (flags entry-greeting / entry-farewell): TITLE, ACTIONBAR o BOTH.
+  mode: "ACTIONBAR"
+  greeting:
+    title: "<gradient:#10B981:#34D399><bold>%name%</bold></gradient>"
+    subtitle: "<#A7F3D0>Terreno de %owner%"
+    actionbar: "<#34D399>⛨ Entras en <#A7F3D0>%name%</#A7F3D0> <gray>(%owner%)"
+    sound: "block.note_block.chime:0.5:1.4"
+  farewell:
+    title: ""
+    subtitle: "<gray>Sales de <#A7F3D0>%name%"
+    actionbar: "<gray>Sales de <#A7F3D0>%name%"
+    sound: ""
+
+holograms:
+  # Holograma (TextDisplay) sobre cada bloque protector; cada terreno puede ocultarlo desde su GUI.
+  enabled: true
+  default-visible: true
+  height: 1.6
+  view-range: 0.5
+  background-alpha: 96
+  lines:
+    - "<gradient:#10B981:#34D399><bold>%name%</bold></gradient>"
+    - "<gray>Dueño: <#A7F3D0>%owner%"
+    - "<gray>Nivel: <#34D399>%tier%</#34D399> <dark_gray>· <gray>Miembros: <#A7F3D0>%members%"
+
+visual:
+  # /claim view: bordes con partículas (solo las ve quien mira) y marcadores BlockDisplay en las esquinas.
+  particles: true
+  block-display: true
+  duration: "15s"
+  interval-ticks: 10
+  step: 1.0
+  max-distance: 48
+  max-displays: 48
+  color: "#10B981"
+  corner-color: "#A7F3D0"
+  corner-block: "LIME_STAINED_GLASS"
+  # Mostrar los bordes automáticamente al crear o ampliar un terreno.
+  show-on-create: true
+
+worldguard:
+  # No permitir terrenos que se solapen con regiones de WorldGuard.
+  prevent-overlap: true
+  # Regiones que se ignoran (además de __global__).
+  ignored-regions: []
+
+placeholders:
+  none: "-"
+  in-claim: "true"
+  not-in-claim: "false"
+
+sounds:
+  claim-created: "block.amethyst_block.resonate:1:1.2"
+  claim-upgraded: "entity.player.levelup:0.8:1.4"
+  claim-removed: "block.beacon.deactivate:0.8:1.2"
+  purchase: "entity.experience_orb.pickup:1:1.1"
+  success: "block.note_block.pling:0.7:1.6"
+  denied: "block.note_block.bass:0.7:0.6"
+  teleport-warmup: "block.beacon.ambient:0.8:1.6"
+  teleport: "entity.enderman.teleport:0.8:1.2"
+
+update-checker:
+  enabled: true
+  # "github" (GitHub Releases) o "spigot" (SpigotMC vía api.spiget.org)
+  source: "github"
+  github-repo: "TTVPrivalo21/RadiantClaims"
+  # Página de autor en SpigotMC (se busca el recurso por nombre si no hay ID).
+  spigot-author-url: "https://www.spigotmc.org/resources/authors/thekillerv2.1619961/"
+  # ID numérico del recurso en SpigotMC. 0 = buscarlo por nombre en la página de autor.
+  spigot-resource-id: 0
+  # Aviso clicable a jugadores con radiantclaims.admin al conectarse.
+  notify-admins-on-join: true
+
+messages:
+  prefix: "<gradient:#10B981:#34D399><bold>Claims</bold></gradient> <dark_gray>»</dark_gray> "
+  # ── etiquetas ──
+  free-label: "<#A7F3D0>Gratis"
+  no-economy-label: "<gray>sin economía"
+  full-height-label: "bedrock→cielo"
+  unlimited-label: "sin límite"
+  no-permission-label: "ninguno"
+  chunk-tier-label: "Chunks (%chunks%)"
+  filter-none: "<gray>ninguno"
+  map-here-label: "<#A7F3D0>◆ Estás aquí"
+  shop-status-available: "<#34D399>✔ Disponible"
+  shop-status-locked: "<#EF4444>✘ Requiere permiso"
+  purge-action-return: "<#34D399>Devolver bloque"
+  purge-action-delete: "<#EF4444>Eliminar bloque"
+  # ── generales ──
+  no-permission: "<#EF4444>No tienes permiso para eso."
+  players-only: "<#EF4444>Este comando solo puede usarlo un jugador."
+  usage: "<gray>Uso: <#A7F3D0>%usage%"
+  unknown-subcommand: "<gray>Subcomando desconocido. Usa <#A7F3D0>/%label% help</#A7F3D0>."
+  reloaded: "<#34D399>Configuración recargada en <#A7F3D0>%ms% ms</#A7F3D0> (%tiers% bloques de protección)."
+  update-available: "<#34D399>Nueva versión de RadiantClaims: <#A7F3D0>%latest%</#A7F3D0> <gray>(instalada %installed%, %source%)</gray> <click:open_url:'%url%'><hover:show_text:'<#A7F3D0>Abrir %url%'><u><#10B981>Descargar</#10B981></u></hover></click>"
+  help: |-
+    <gradient:#10B981:#34D399><bold>RadiantClaims</bold></gradient> <dark_gray>— <gray>comandos
+    <#A7F3D0>/claim <gray>menú del terreno donde estás o tus terrenos
+    <#A7F3D0>/claim shop <gray>tienda de bloques de protección
+    <#A7F3D0>/claim list <gray>tus terrenos (clic para ir)
+    <#A7F3D0>/claim view <gray>ver los bordes · <#A7F3D0>/claim info [id]
+    <#A7F3D0>/claim chunk <gray>/ <#A7F3D0>/unclaim <gray>reclamar o liberar el chunk · <#A7F3D0>/claim map
+    <#A7F3D0>/claim add|remove|promote|demote <jugador> <gray>miembros y roles
+    <#A7F3D0>/claim ban|unban <jugador> <gray>bloquear la entrada
+    <#A7F3D0>/claim sethome <gray>· <#A7F3D0>/claim tp [id] <gray>· <#A7F3D0>/claim transfer <jugador>
+    <#A7F3D0>/claim flags <gray>· <#A7F3D0>/claim flag <flag> <gray>· <#A7F3D0>/claim rename <nombre>
+    <#A7F3D0>/claim upgrade <gray>· <#A7F3D0>/claim delete confirm
+  help-admin: |-
+    <gradient:#10B981:#34D399><bold>Admin</bold></gradient> <dark_gray>— <gray>/claim admin ...
+    <#A7F3D0>gui <gray>panel · <#A7F3D0>list [jugador] <gray>· <#A7F3D0>info|tp|delete <id>
+    <#A7F3D0>setowner <id> <jugador> <gray>· <#A7F3D0>give <jugador> <tier> [cantidad]
+    <#A7F3D0>purge [días] [confirm] <gray>· <#A7F3D0>bypass <gray>· <#A7F3D0>reload
+  info: |-
+    <gradient:#10B981:#34D399><bold>%name%</bold></gradient> <dark_gray>#%id%
+    <gray>Dueño: <#A7F3D0>%owner%</#A7F3D0> <dark_gray>· <gray>Tu rol: <#A7F3D0>%role%
+    <gray>Ubicación: <#A7F3D0>%world% %x%, %y%, %z%
+    <gray>Tipo: <#A7F3D0>%type%</#A7F3D0> <dark_gray>· <gray>Nivel: <#34D399>%tier%</#34D399> <dark_gray>· <gray>Tamaño: <#A7F3D0>%size%
+    <gray>Miembros: <#A7F3D0>%members%</#A7F3D0> <dark_gray>· <gray>Bloqueados: <#A7F3D0>%banned%
+    <gray>Flags: %flags%
+  # ── creación / bloques ──
+  world-disabled: "<#EF4444>No se puede reclamar en este mundo."
+  world-not-loaded: "<#EF4444>El mundo <#A7F3D0>%world%</#A7F3D0> no está cargado."
+  tier-no-permission: "<#EF4444>Necesitas el permiso <#A7F3D0>%permission%</#A7F3D0> para este bloque."
+  tier-unknown: "<#EF4444>No existe el bloque de protección <#A7F3D0>%tier%</#A7F3D0>."
+  place-cooldown: "<#EF4444>Espera <#A7F3D0>%time%</#A7F3D0> antes de colocar otro bloque de este tipo."
+  limit-reached: "<#EF4444>Has alcanzado tu límite de <#A7F3D0>%max%</#A7F3D0> terrenos."
+  tier-limit-reached: "<#EF4444>Solo puedes tener <#A7F3D0>%max%</#A7F3D0> terrenos de este nivel."
+  overlap-claim: "<#EF4444>Se solapa con <#A7F3D0>%name%</#A7F3D0> de %owner% (o está demasiado cerca)."
+  overlap-region: "<#EF4444>Se solapa con una región protegida del servidor."
+  claim-created: "<#34D399>¡Terreno <#A7F3D0>%name%</#A7F3D0> creado! <gray>(#%id%, %size%) Clic derecho al bloque para gestionarlo."
+  unknown-protection-item: "<#EF4444>Este bloque de protección ya no existe en blocks.yml."
+  protector-use-gui: "<gray>Gestiona o recoge el terreno desde su menú (clic derecho al bloque)."
+  protector-info: "<#A7F3D0>%name%</#A7F3D0> <gray>· dueño <#A7F3D0>%owner%</#A7F3D0> · nivel %tier% · #%id%"
+  claim-collected: "<#34D399>Terreno <#A7F3D0>%name%</#A7F3D0> eliminado; el bloque protector vuelve a su dueño."
+  pending-delivered: "<#34D399>Has recibido <#A7F3D0>%amount%</#A7F3D0> bloque(s) de protección de terrenos purgados mientras no estabas."
+  # ── mejoras ──
+  upgrade-chunk-claim: "<#EF4444>Los terrenos por chunks se amplían con /claim chunk, no con mejoras."
+  upgrade-unknown-tier: "<#EF4444>El nivel <#A7F3D0>%tier%</#A7F3D0> ya no existe en blocks.yml."
+  upgrade-max: "<gray>Este terreno ya tiene el nivel máximo."
+  upgrade-overlap: "<#EF4444>La mejora se solaparía con <#A7F3D0>%name%</#A7F3D0> de %owner%."
+  claim-upgraded: "<#34D399>¡Mejorado a <#A7F3D0>%tier%</#A7F3D0>! Nuevo tamaño <#A7F3D0>%size%</#A7F3D0> <gray>(%price%)"
+  # ── chunks ──
+  chunks-disabled: "<#EF4444>El modo chunks está desactivado en este servidor."
+  chunk-already-yours: "<gray>Este chunk ya es tuyo (<#A7F3D0>%name%</#A7F3D0>)."
+  chunk-taken: "<#EF4444>Este chunk pertenece a <#A7F3D0>%owner%</#A7F3D0> (o está demasiado cerca)."
+  chunk-limit: "<#EF4444>Has alcanzado tu límite de <#A7F3D0>%max%</#A7F3D0> chunks."
+  chunk-not-adjacent: "<#EF4444>El chunk debe estar junto a uno de tus chunks reclamados."
+  chunk-claimed: "<#34D399>Chunk <#A7F3D0>%x%, %z%</#A7F3D0> añadido a <#A7F3D0>%name%</#A7F3D0> <gray>(%chunks%/%max%, %price%)"
+  chunk-unclaimed: "<#34D399>Chunk <#A7F3D0>%x%, %z%</#A7F3D0> liberado."
+  unclaim-block-claim: "<#EF4444>Este terreno es de bloque protector; elimínalo desde su menú."
+  map-header: "<gradient:#10B981:#34D399><bold>Mapa de chunks</bold></gradient> <gray>(%x%, %z%) — norte arriba"
+  map-legend: "<#FACC15>■</#FACC15><gray> tú  <#10B981>■</#10B981><gray> tuyo  <#34D399>■</#34D399><gray> miembro  <#EF4444>■</#EF4444><gray> ajeno  <dark_gray>■</dark_gray><gray> libre"
+  map-cell-you: "<#FACC15>■"
+  map-cell-own: "<#10B981>■"
+  map-cell-member: "<#34D399>■"
+  map-cell-other: "<#EF4444>■"
+  map-cell-wild: "<dark_gray>■"
+  map-cell-hover: "<#A7F3D0>Chunk %x%, %z%</#A7F3D0><newline><gray>Dueño: %owner%<newline><gray>Terreno: %name%"
+  # ── economía ──
+  no-economy: "<#EF4444>No hay economía disponible (Vault) y las compras gratuitas están desactivadas."
+  not-enough-money: "<#EF4444>Necesitas <#A7F3D0>%price%</#A7F3D0> (tienes %balance%)."
+  payment-failed: "<#EF4444>No se pudo completar el pago."
+  # ── tienda ──
+  shop-disabled: "<#EF4444>La Tienda de Protecciones está desactivada."
+  shop-enabled-now: "<#34D399>Tienda de Protecciones <#A7F3D0>activada</#A7F3D0>."
+  shop-disabled-now: "<#34D399>Tienda de Protecciones <#EF4444>desactivada</#EF4444>."
+  inventory-full: "<#EF4444>Tu inventario está lleno; no se ha cobrado nada."
+  shop-purchased: "<#34D399>Has comprado <#A7F3D0>%tier%</#A7F3D0> por <#A7F3D0>%price%</#A7F3D0>. ¡Colócalo para proteger tu zona!"
+  shop-purchased-bar: "<#34D399>✔ <#A7F3D0>%tier%</#A7F3D0> añadido a tu inventario"
+  shop-preview: |-
+    <gradient:#10B981:#34D399><bold>%tier%</bold></gradient> <dark_gray>— <gray>vista previa
+    <gray>Área: <#A7F3D0>%size%</#A7F3D0> <gray>(X × Y × Z) · Precio: <#A7F3D0>%price%
+    <gray>Permiso: <#A7F3D0>%permission%</#A7F3D0> <gray>· Máx. por jugador: <#A7F3D0>%limit%</#A7F3D0> <gray>· Cooldown: <#A7F3D0>%cooldown%
+    <gray>Protege bloques, cofres, puertas, redstone, animales, marcos y armor stands
+    <gray>frente a visitantes, explosiones, fuego, líquidos externos y pistones.
+  # ── terreno ──
+  not-in-claim: "<#EF4444>No estás dentro de ningún terreno."
+  claim-not-found: "<#EF4444>No se encontró el terreno <#A7F3D0>%id%</#A7F3D0>."
+  claim-gone: "<#EF4444>Ese terreno ya no existe."
+  no-claims: "<gray>Aún no tienes terrenos. Compra un bloque en <#A7F3D0>/claim shop</#A7F3D0>."
+  owner-only: "<#EF4444>Solo el dueño puede hacer eso."
+  role-required: "<#EF4444>Necesitas el rol <#A7F3D0>%role%</#A7F3D0> en este terreno."
+  role-too-high: "<#EF4444>No puedes gestionar a <#A7F3D0>%player%</#A7F3D0>: su rol es igual o superior al tuyo."
+  player-unknown: "<#EF4444>No conozco a <#A7F3D0>%player%</#A7F3D0> (debe haber entrado al servidor)."
+  player-offline: "<#EF4444><#A7F3D0>%player%</#A7F3D0> no está conectado."
+  already-owner: "<gray><#A7F3D0>%player%</#A7F3D0> ya es el dueño."
+  already-member: "<gray><#A7F3D0>%player%</#A7F3D0> ya es miembro."
+  add-banned: "<#EF4444><#A7F3D0>%player%</#A7F3D0> está bloqueado; desbloquéalo primero."
+  members-full: "<#EF4444>El terreno ya tiene el máximo de <#A7F3D0>%max%</#A7F3D0> miembros."
+  member-added: "<#34D399><#A7F3D0>%player%</#A7F3D0> ahora es miembro de <#A7F3D0>%name%</#A7F3D0>."
+  member-added-target: "<#34D399>Ahora eres miembro de <#A7F3D0>%name%</#A7F3D0> (de %owner%)."
+  member-removed: "<#34D399><#A7F3D0>%player%</#A7F3D0> ya no es miembro de <#A7F3D0>%name%</#A7F3D0>."
+  member-removed-target: "<gray>Ya no eres miembro de <#A7F3D0>%name%</#A7F3D0>."
+  not-member: "<gray><#A7F3D0>%player%</#A7F3D0> no es miembro ni está dentro del terreno."
+  visitor-kicked: "<#34D399><#A7F3D0>%player%</#A7F3D0> ha sido expulsado del terreno."
+  member-promoted: "<#34D399><#A7F3D0>%player%</#A7F3D0> asciende a <#A7F3D0>%role%</#A7F3D0>."
+  member-demoted: "<#34D399><#A7F3D0>%player%</#A7F3D0> baja a <#A7F3D0>%role%</#A7F3D0>."
+  cannot-promote: "<gray><#A7F3D0>%player%</#A7F3D0> no puede ascender más (la propiedad se transfiere con /claim transfer)."
+  cannot-demote: "<gray><#A7F3D0>%player%</#A7F3D0> ya tiene el rol más bajo; expúlsalo para quitarlo."
+  role-changed-target: "<#34D399>Tu rol en <#A7F3D0>%name%</#A7F3D0> ahora es <#A7F3D0>%role%</#A7F3D0>."
+  cannot-ban-owner: "<#EF4444>No puedes bloquear al dueño."
+  already-banned: "<gray><#A7F3D0>%player%</#A7F3D0> ya está bloqueado."
+  not-banned: "<gray><#A7F3D0>%player%</#A7F3D0> no está bloqueado."
+  player-banned: "<#34D399><#A7F3D0>%player%</#A7F3D0> ya no puede entrar en <#A7F3D0>%name%</#A7F3D0>."
+  player-banned-target: "<#EF4444>Has sido bloqueado del terreno <#A7F3D0>%name%</#A7F3D0>."
+  player-unbanned: "<#34D399><#A7F3D0>%player%</#A7F3D0> puede volver a entrar en <#A7F3D0>%name%</#A7F3D0>."
+  banned-enter: "<#EF4444>⛔ No puedes entrar en <#A7F3D0>%name%</#A7F3D0>."
+  ejected: "<#EF4444>Has sido sacado del terreno <#A7F3D0>%name%</#A7F3D0>."
+  invalid-name: "<#EF4444>El nombre debe tener entre 2 y %max% caracteres."
+  claim-renamed: "<#34D399>Terreno renombrado a <#A7F3D0>%name%</#A7F3D0>."
+  home-outside: "<#EF4444>Debes estar dentro del terreno para fijar su punto de aparición."
+  home-set: "<#34D399>Punto de aparición de <#A7F3D0>%name%</#A7F3D0> fijado aquí."
+  flag-unknown: "<#EF4444>Flag desconocido: <#A7F3D0>%flag%</#A7F3D0>."
+  flag-toggled: "<#34D399>%flag%<#34D399>: %state%"
+  holograms-disabled: "<#EF4444>Los hologramas no están disponibles para este terreno."
+  hologram-toggled: "<#34D399>Holograma: %state%"
+  transfer-not-member: "<#EF4444><#A7F3D0>%player%</#A7F3D0> debe ser miembro del terreno para recibirlo."
+  transfer-limit: "<#EF4444><#A7F3D0>%player%</#A7F3D0> no tiene hueco en su límite de terrenos."
+  claim-transferred: "<#34D399><#A7F3D0>%name%</#A7F3D0> ahora pertenece a <#A7F3D0>%player%</#A7F3D0>."
+  claim-transferred-target: "<#34D399>¡Ahora eres el dueño de <#A7F3D0>%name%</#A7F3D0>!"
+  delete-confirm-hint: "<#EF4444>Esto elimina <#A7F3D0>%name%</#A7F3D0> y te devuelve el bloque. Escribe <click:run_command:'/claim delete confirm'><u><#A7F3D0>/claim delete confirm</#A7F3D0></u></click>."
+  # ── protección ──
+  denied-build: "<#EF4444>⛨ No puedes construir en <#A7F3D0>%name%</#A7F3D0> <gray>(%owner%)"
+  denied-container: "<#EF4444>⛨ Los contenedores de <#A7F3D0>%name%</#A7F3D0> están protegidos"
+  denied-door: "<#EF4444>⛨ Las puertas de <#A7F3D0>%name%</#A7F3D0> están protegidas"
+  denied-redstone: "<#EF4444>⛨ La redstone de <#A7F3D0>%name%</#A7F3D0> está protegida"
+  denied-interact: "<#EF4444>⛨ No puedes usar eso en <#A7F3D0>%name%</#A7F3D0>"
+  denied-entity: "<#EF4444>⛨ Las entidades de <#A7F3D0>%name%</#A7F3D0> están protegidas"
+  denied-trample: "<#EF4444>⛨ Los cultivos de <#A7F3D0>%name%</#A7F3D0> están protegidos"
+  pvp-denied: "<#EF4444>⚔ El PvP está desactivado en este terreno"
+  pearl-denied: "<#EF4444>No puedes teletransportarte a <#A7F3D0>%name%</#A7F3D0>"
+  # ── visualización ──
+  view-shown: "<#34D399>Mostrando los bordes de <#A7F3D0>%name%</#A7F3D0> durante %time% s."
+  view-other-world: "<#EF4444>Ese terreno está en otro mundo (<#A7F3D0>%world%</#A7F3D0>)."
+  # ── teletransporte ──
+  teleport-warmup: "<#34D399>Teletransportando a <#A7F3D0>%name%</#A7F3D0> en %time% s... <gray>no te muevas."
+  teleport-cooldown: "<#EF4444>Espera <#A7F3D0>%time%</#A7F3D0> para volver a teletransportarte."
+  teleport-in-combat: "<#EF4444>No puedes teletransportarte en combate."
+  teleport-cancelled-move: "<#EF4444>Teletransporte cancelado: te has movido."
+  teleport-cancelled-damage: "<#EF4444>Teletransporte cancelado: has recibido daño."
+  teleport-failed: "<#EF4444>No se pudo completar el teletransporte."
+  teleported: "<#34D399>Bienvenido a <#A7F3D0>%name%</#A7F3D0>."
+  # ── prompts de la GUI ──
+  prompt-rename: "<#34D399>Escribe en el chat el nuevo nombre de <#A7F3D0>%name%</#A7F3D0>."
+  prompt-add-member: "<#34D399>Escribe en el chat el nombre del jugador que quieres añadir."
+  prompt-ban: "<#34D399>Escribe en el chat el nombre del jugador que quieres bloquear."
+  prompt-set-owner: "<#34D399>Escribe en el chat el nuevo dueño de <#A7F3D0>%name%</#A7F3D0>."
+  prompt-filter-player: "<#34D399>Escribe en el chat el nombre del dueño a filtrar."
+  prompt-cancel-hint: "<gray>Escribe <#A7F3D0>cancelar</#A7F3D0> para anular."
+  prompt-cancelled: "<gray>Acción cancelada."
+  prompt-expired: "<gray>Se acabó el tiempo para responder."
+  # ── admin ──
+  bypass-on: "<#34D399>Modo bypass <#A7F3D0>activado</#A7F3D0>: ignoras todas las protecciones."
+  bypass-off: "<#34D399>Modo bypass <#EF4444>desactivado</#EF4444>."
+  admin-given: "<#34D399>Entregados <#A7F3D0>%amount%× %tier%</#A7F3D0> a <#A7F3D0>%player%</#A7F3D0>."
+  admin-received: "<#34D399>Has recibido <#A7F3D0>%amount%× %tier%</#A7F3D0>."
+  admin-deleted: "<#34D399>Terreno <#A7F3D0>#%id% %name%</#A7F3D0> de %owner% eliminado."
+  admin-owner-set: "<#34D399>El terreno <#A7F3D0>#%id%</#A7F3D0> ahora pertenece a <#A7F3D0>%player%</#A7F3D0>."
+  admin-list-entry: "<dark_gray>#%id% <#A7F3D0>%name%</#A7F3D0> <gray>· %owner% · %world% %x%, %y%, %z% · %tier% · %inactive% d"
+  admin-list-total: "<gray>Total: <#A7F3D0>%count%</#A7F3D0> terreno(s)."
+  storage-flushed: "<#34D399>Cambios enviados al almacenamiento."
+  purge-nothing: "<gray>No hay terrenos con ≥ <#A7F3D0>%days%</#A7F3D0> días de inactividad."
+  purge-preview-header: "<gradient:#10B981:#34D399><bold>Vista previa de purga</bold></gradient> <gray>— <#A7F3D0>%count%</#A7F3D0> terreno(s) de <#A7F3D0>%owners%</#A7F3D0> jugador(es) con ≥ %days% días inactivos · %action%"
+  purge-preview-owner: "<dark_gray> • <#A7F3D0>%player%</#A7F3D0> <gray>%count% terreno(s), %days% días"
+  purge-preview-more: "<dark_gray> • <gray>... y %count% jugador(es) más"
+  purge-preview-confirm: "<click:run_command:'/claim admin purge %days% confirm'><hover:show_text:'<#EF4444>Ejecuta la purga'><#EF4444><u>[Confirmar purga]</u></hover></click> <gray>o escribe /claim admin purge %days% confirm"
+  purge-done: "<#34D399>Purga completada: <#A7F3D0>%count%</#A7F3D0> terreno(s) con ≥ %days% días eliminados (%action%<#34D399>)."
+  purge-auto-on: "<#34D399>Purga automática <#A7F3D0>activada</#A7F3D0>."
+  purge-auto-off: "<#34D399>Purga automática <#EF4444>desactivada</#EF4444> (solo manual)."

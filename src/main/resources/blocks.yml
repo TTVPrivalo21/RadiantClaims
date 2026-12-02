@@ -1,0 +1,106 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║            RadiantClaims — bloques de protección             ║
+# ╚══════════════════════════════════════════════════════════════╝
+# Cada tier es un bloque que, al colocarse, protege una caja centrada en él.
+#   order            posición en la ruta de mejoras (menor → mayor). La GUI mejora al siguiente.
+#   material         bloque colocable (el ítem lleva una marca interna: un bloque normal no protege).
+#   name / lore      MiniMessage. Placeholders: %size% %x% %y% %z% %price% %limit% %permission% %cooldown% %tier%
+#   radius-x/z       bloques a cada lado (radio 10 = 21 bloques de ancho).
+#   full-height      true = de bedrock al cielo (ignora height-up/down).
+#   height-up/down   bloques por encima/debajo del protector.
+#   price            precio en la tienda (Vault). upgrade-price: coste de mejorar A ESTE tier (-1 = diferencia de precios).
+#   permission       permiso para comprarlo/colocarlo ("" = ninguno).
+#   max-per-player   máximo de terrenos de este tier por jugador (0 = sin límite).
+#   place-cooldown   espera entre colocaciones de este tier.
+#   glow             brillo de encantamiento en el ítem.
+# Límite global de terrenos: config.yml → limits.default-claims o permiso radiantclaims.limit.<n>.
+
+tiers:
+  coal_protector:
+    order: 1
+    material: COAL_BLOCK
+    name: "<gradient:#10B981:#34D399><bold>Protector de Carbón</bold></gradient>"
+    lore:
+      - "<gray>Protege una zona de <#A7F3D0>%size%</#A7F3D0>."
+      - "<gray>Ideal para tu primera casa."
+      - ""
+      - "<#34D399>▸ <gray>Colócalo para crear el terreno."
+      - "<#34D399>▸ <gray>Clic derecho al bloque para gestionarlo."
+    radius-x: 8
+    radius-z: 8
+    full-height: false
+    height-up: 24
+    height-down: 12
+    price: 1000
+    upgrade-price: -1
+    permission: ""
+    max-per-player: 0
+    place-cooldown: "10s"
+    glow: true
+
+  iron_protector:
+    order: 2
+    material: IRON_BLOCK
+    name: "<gradient:#10B981:#A7F3D0><bold>Protector de Hierro</bold></gradient>"
+    lore:
+      - "<gray>Protege una zona de <#A7F3D0>%size%</#A7F3D0>."
+      - "<gray>Espacio para una granja y un almacén."
+      - ""
+      - "<#34D399>▸ <gray>Colócalo para crear el terreno."
+      - "<#34D399>▸ <gray>Clic derecho al bloque para gestionarlo."
+    radius-x: 15
+    radius-z: 15
+    full-height: false
+    height-up: 40
+    height-down: 24
+    price: 5000
+    upgrade-price: -1
+    permission: ""
+    max-per-player: 0
+    place-cooldown: "10s"
+    glow: true
+
+  diamond_protector:
+    order: 3
+    material: DIAMOND_BLOCK
+    name: "<gradient:#34D399:#A7F3D0><bold>Protector de Diamante</bold></gradient>"
+    lore:
+      - "<gray>Protege una zona de <#A7F3D0>%size%</#A7F3D0>."
+      - "<gray>De bedrock al cielo: tu base completa."
+      - ""
+      - "<#34D399>▸ <gray>Colócalo para crear el terreno."
+      - "<#34D399>▸ <gray>Clic derecho al bloque para gestionarlo."
+    radius-x: 25
+    radius-z: 25
+    full-height: true
+    height-up: 0
+    height-down: 0
+    price: 20000
+    upgrade-price: -1
+    permission: ""
+    max-per-player: 0
+    place-cooldown: "30s"
+    glow: true
+
+  netherite_protector:
+    order: 4
+    material: NETHERITE_BLOCK
+    name: "<gradient:#10B981:#34D399:#A7F3D0><bold>Protector de Netherita</bold></gradient>"
+    lore:
+      - "<gray>Protege una zona de <#A7F3D0>%size%</#A7F3D0>."
+      - "<gray>El nivel máximo para ciudades y clanes."
+      - "<gray>Requiere: <#A7F3D0>%permission%</#A7F3D0>"
+      - ""
+      - "<#34D399>▸ <gray>Colócalo para crear el terreno."
+      - "<#34D399>▸ <gray>Clic derecho al bloque para gestionarlo."
+    radius-x: 50
+    radius-z: 50
+    full-height: true
+    height-up: 0
+    height-down: 0
+    price: 75000
+    upgrade-price: -1
+    permission: "radiantclaims.tier.netherite"
+    max-per-player: 1
+    place-cooldown: "1m"
+    glow: true

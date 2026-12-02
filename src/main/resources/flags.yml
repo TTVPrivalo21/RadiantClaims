@@ -1,0 +1,146 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║                  RadiantClaims — flags.yml                   ║
+# ╚══════════════════════════════════════════════════════════════╝
+# Flags por terreno. Los miembros (MEMBER o superior) siempre pueden construir e interactuar;
+# los flags deciden qué pueden hacer los visitantes y qué ocurre en el terreno.
+#   default    valor inicial (los terrenos que nunca lo cambiaron siguen este valor).
+#   min-role   rol mínimo para cambiarlo: OFFICER (flags básicos) o CO_OWNER / OWNER.
+#   enabled    false = oculto en la GUI y en /claim flag (se aplica siempre el default).
+#   material / name / description: icono y texto en la GUI (MiniMessage).
+
+flags:
+  pvp:
+    default: false
+    min-role: CO_OWNER
+    enabled: true
+    material: IRON_SWORD
+    name: "<#34D399><bold>PvP</bold>"
+    description:
+      - "<gray>Permite el combate entre jugadores"
+      - "<gray>dentro del terreno (respetado por RadiantPvP)."
+  explosions:
+    default: false
+    min-role: CO_OWNER
+    enabled: true
+    material: TNT
+    name: "<#34D399><bold>Explosiones</bold>"
+    description:
+      - "<gray>TNT, creepers y cristales del End"
+      - "<gray>pueden romper bloques y dañar entidades."
+  mob-spawning:
+    default: true
+    min-role: OFFICER
+    enabled: true
+    material: ZOMBIE_HEAD
+    name: "<#34D399><bold>Aparición de monstruos</bold>"
+    description:
+      - "<gray>Los monstruos hostiles aparecen de forma"
+      - "<gray>natural dentro del terreno."
+  mob-griefing:
+    default: false
+    min-role: CO_OWNER
+    enabled: true
+    material: ENDER_PEARL
+    name: "<#34D399><bold>Griefing de mobs</bold>"
+    description:
+      - "<gray>Endermans, ravagers y withers pueden"
+      - "<gray>coger o destruir bloques."
+  fire-spread:
+    default: false
+    min-role: CO_OWNER
+    enabled: true
+    material: FLINT_AND_STEEL
+    name: "<#34D399><bold>Propagación de fuego</bold>"
+    description:
+      - "<gray>El fuego se extiende y quema bloques"
+      - "<gray>(también el que prende la lava o un rayo)."
+  container-access:
+    default: false
+    min-role: CO_OWNER
+    enabled: true
+    material: CHEST
+    name: "<#34D399><bold>Acceso a contenedores</bold>"
+    description:
+      - "<gray>Los visitantes pueden abrir cofres, hornos,"
+      - "<gray>barriles, tolvas y demás contenedores."
+  door-use:
+    default: false
+    min-role: OFFICER
+    enabled: true
+    material: OAK_DOOR
+    name: "<#34D399><bold>Uso de puertas</bold>"
+    description:
+      - "<gray>Los visitantes pueden abrir puertas,"
+      - "<gray>trampillas y puertas de valla."
+  redstone-use:
+    default: false
+    min-role: OFFICER
+    enabled: true
+    material: LEVER
+    name: "<#34D399><bold>Uso de redstone</bold>"
+    description:
+      - "<gray>Los visitantes pueden usar botones,"
+      - "<gray>palancas, placas de presión y repetidores."
+  crop-trample:
+    default: false
+    min-role: OFFICER
+    enabled: true
+    material: FARMLAND
+    name: "<#34D399><bold>Pisoteo de cultivos</bold>"
+    description:
+      - "<gray>Jugadores y mobs pueden pisotear la tierra"
+      - "<gray>de cultivo y los huevos de tortuga."
+  leaf-decay:
+    default: true
+    min-role: OFFICER
+    enabled: true
+    material: OAK_LEAVES
+    name: "<#34D399><bold>Caída de hojas</bold>"
+    description:
+      - "<gray>Las hojas sin tronco desaparecen"
+      - "<gray>de forma natural."
+  ender-pearl:
+    default: false
+    min-role: CO_OWNER
+    enabled: true
+    material: ENDER_EYE
+    name: "<#34D399><bold>Perlas y frutas coral</bold>"
+    description:
+      - "<gray>Los visitantes pueden entrar con perlas"
+      - "<gray>de Ender o fruta coral."
+  water-flow:
+    default: false
+    min-role: CO_OWNER
+    enabled: true
+    material: WATER_BUCKET
+    name: "<#34D399><bold>Agua desde fuera</bold>"
+    description:
+      - "<gray>El agua de fuera del terreno puede"
+      - "<gray>fluir hacia dentro."
+  lava-flow:
+    default: false
+    min-role: CO_OWNER
+    enabled: true
+    material: LAVA_BUCKET
+    name: "<#34D399><bold>Lava desde fuera</bold>"
+    description:
+      - "<gray>La lava de fuera del terreno puede"
+      - "<gray>fluir hacia dentro."
+  entry-greeting:
+    default: true
+    min-role: OFFICER
+    enabled: true
+    material: OAK_SIGN
+    name: "<#34D399><bold>Mensaje de entrada</bold>"
+    description:
+      - "<gray>Muestra un aviso al entrar"
+      - "<gray>(config.yml → entry)."
+  entry-farewell:
+    default: false
+    min-role: OFFICER
+    enabled: true
+    material: DARK_OAK_SIGN
+    name: "<#34D399><bold>Mensaje de salida</bold>"
+    description:
+      - "<gray>Muestra un aviso al salir"
+      - "<gray>(config.yml → entry)."

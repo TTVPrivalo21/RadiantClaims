@@ -1,0 +1,47 @@
+name: RadiantClaims
+version: '${project.version}'
+main: dev.privalo.claims.RadiantClaims
+api-version: '1.21'
+description: '${project.description}'
+author: Privalo21
+website: https://github.com/TTVPrivalo21/RadiantClaims
+softdepend: [Vault, WorldGuard, PlaceholderAPI, RadiantPvP]
+
+commands:
+  claim:
+    description: Terrenos protegidos (sin argumentos abre el menú del terreno o tus terrenos).
+    usage: /claim help
+    aliases: [claims, terreno, rc]
+  unclaim:
+    description: Libera el chunk en el que estás (modo chunks).
+    usage: /unclaim
+
+permissions:
+  radiantclaims.use:
+    description: Usar /claim, colocar bloques de protección y gestionar tus terrenos.
+    default: true
+  radiantclaims.chunk:
+    description: Reclamar chunks con /claim chunk.
+    default: true
+  radiantclaims.bypass:
+    description: Puede activar el modo bypass (/claim admin bypass) para ignorar las protecciones.
+    default: op
+  radiantclaims.limit.unlimited:
+    description: Sin límite de terrenos (radiantclaims.limit.<n> fija un límite concreto).
+    default: false
+  radiantclaims.chunks.unlimited:
+    description: Sin límite de chunks (radiantclaims.chunks.<n> fija un límite concreto).
+    default: false
+  radiantclaims.tier.netherite:
+    description: Comprar y colocar el Protector de Netherita (blocks.yml → permission).
+    default: op
+  radiantclaims.admin:
+    description: Administración (/claim admin, purga, recarga, avisos de actualización).
+    default: op
+    children:
+      radiantclaims.use: true
+      radiantclaims.chunk: true
+      radiantclaims.bypass: true
+      radiantclaims.limit.unlimited: true
+      radiantclaims.chunks.unlimited: true
+      radiantclaims.tier.netherite: true
