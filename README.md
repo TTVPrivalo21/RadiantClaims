@@ -2,7 +2,10 @@
   <img src="radiantclaims.png" width="320" alt="RadiantClaims logo">
 </p>
 
+
+
 # RadiantClaims
+
 
 Land protection for **Paper 1.21.4 – 26.x** (Java 21), part of the Radiant suite.
 Players protect their land by placing a **protection block** or by claiming **whole chunks**. Claims have a role
@@ -139,6 +142,18 @@ reported. The asynchronous update checker (5 s timeout, errors ignored silently)
 `TTVPrivalo21/RadiantClaims` or SpigotMC through Spiget
 (`https://www.spigotmc.org/resources/authors/thekillerv2.1619961/`). It warns in the console and sends a clickable
 notice to admins when they join.
+
+```yaml
+update-checker:
+  enabled: true
+  source: "github"                    # github | spigot
+  github-repo: "TTVPrivalo21/RadiantClaims"
+  spigot-author-url: "https://www.spigotmc.org/resources/authors/thekillerv2.1619961/"
+  spigot-resource-id: 0               # 0 = find the resource by name among the author's resources
+  notify-admins-on-join: true
+```
+Any key missing from your `config.yml` falls back to the value shipped in the jar. Network errors, timeouts and 404s
+are only logged at debug level and never interrupt the server.
 
 ## License
 MIT. See `LICENSE`.

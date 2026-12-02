@@ -56,6 +56,9 @@ public final class ValidateYaml {
 
         // plugin.yml
         require(plugin, "plugin.yml", "name", "version", "main", "api-version");
+        if (!"${project.version}".equals(plugin.getString("version"))) {
+            errors.add("plugin.yml: version debe ser ${project.version} (Maven/build-local.sh la sustituyen; .last-version la compara al arrancar)");
+        }
         for (String command : List.of("claim", "unclaim")) {
             if (!plugin.isConfigurationSection("commands." + command)) {
                 errors.add("plugin.yml: falta el comando '" + command + "'");
@@ -74,7 +77,8 @@ public final class ValidateYaml {
         oneOf(config, "config.yml", "entry.mode", "TITLE", "ACTIONBAR", "BOTH");
         duration(config, "config.yml", "storage.save-interval", "teleport.warmup", "teleport.cooldown", "visual.duration");
         bool(config, "config.yml", "shop.enabled", "shop.confirm-purchase", "purge.auto-enabled", "chunks.enabled",
-                "economy.free-without-vault", "holograms.enabled", "visual.particles", "visual.block-display", "worldguard.prevent-overlap");
+                "economy.free-without-vault", "holograms.enabled", "visual.particles", "visual.block-display", "worldguard.prevent-overlap",
+                "update-checker.enabled", "update-checker.notify-admins-on-join");
         positiveInt(config, "config.yml", "purge.check-interval-hours", "purge.inactive-days", "limits.default-claims",
                 "chunks.max-per-player", "claims.max-name-length");
         if (config.getBoolean("purge.auto-enabled", true)) {
@@ -83,8 +87,8 @@ public final class ValidateYaml {
         if (!config.getString("update-checker.github-repo", "").equals("TTVPrivalo21/RadiantClaims")) {
             errors.add("config.yml: update-checker.github-repo debe ser TTVPrivalo21/RadiantClaims");
         }
-        if (!config.isInt("update-checker.spigot-resource-id")) {
-            errors.add("config.yml: update-checker.spigot-resource-id debe ser un número entero");
+        if (!config.isInt("update-checker.spigot-resource-id") || config.getInt("update-checker.spigot-resource-id") < 0) {
+            errors.add("config.yml: update-checker.spigot-resource-id debe ser un número entero >= 0 (0 = buscar por autor)");
         }
         if (!config.getString("update-checker.spigot-author-url", "").matches("https://www\\.spigotmc\\.org/resources/authors/[^/]*\\.\\d+/?")) {
             errors.add("config.yml: update-checker.spigot-author-url no tiene el formato .../authors/nombre.ID/");

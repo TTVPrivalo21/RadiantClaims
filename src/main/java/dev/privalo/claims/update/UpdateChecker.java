@@ -5,7 +5,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.privalo.claims.RadiantClaims;
 import org.bukkit.Bukkit;
-import org.bukkit.configuration.file.FileConfiguration;
+
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -47,15 +47,28 @@ public final class UpdateChecker implements Listener {
         return available;
     }
 
+    /**
+     * config.yml value with the jar copy as fallback: the one-argument getters consult the defaults Bukkit loads
+     * from the jar, so a key missing from an old config.yml still gets the shipped value.
+     */
+    private String setting(String path, String fallback) {
+        String value = plugin.getConfig().getString(path);
+        return value == null || value.isBlank() ? fallback : value.trim();
+    }
+
+    private boolean flag(String path) {
+        return plugin.getConfig().getBoolean(path);
+    }
+
     /** Starts a new asynchronous check (called on enable and on /claim admin reload). */
     public void check() {
         int run = generation.incrementAndGet();
-        FileConfiguration config = plugin.getConfig();
-        if (!config.getBoolean("update-checker.enabled", true)) {
+
+        if (!flag("update-checker.enabled")) {
             available = null;
             return;
         }
-        String source = config.getString("update-checker.source", "github").trim().toLowerCase(Locale.ROOT);
+        String source = setting("update-checker.source", "github").toLowerCase(Locale.ROOT);
         String installed = plugin.getPluginMeta().getVersion();
         String userAgent = "RadiantClaims/" + installed + " (update-checker)";
         HttpClient client = HttpClient.newBuilder()
@@ -65,8 +78,8 @@ public final class UpdateChecker implements Listener {
 
         CompletableFuture<Result> future;
         if (source.equals("spigot")) {
-            int id = config.getInt("update-checker.spigot-resource-id", 0);
-            String authorUrl = config.getString("update-checker.spigot-author-url", "").trim();
+            int id = plugin.getConfig().getInt("update-checker.spigot-resource-id");
+            String authorUrl = setting("update-checker.spigot-author-url", "https://www.spigotmc.org/resources/authors/thekillerv2.1619961/");
             CompletableFuture<Integer> resourceId;
             if (id > 0) {
                 resourceId = CompletableFuture.completedFuture(id);
@@ -92,7 +105,7 @@ public final class UpdateChecker implements Listener {
                 });
             });
         } else {
-            String repo = config.getString("update-checker.github-repo", "").trim();
+            String repo = setting("update-checker.github-repo", "TTVPrivalo21/RadiantClaims");
             if (!repo.matches("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+") || repo.startsWith("TU_USUARIO/")) {
                 plugin.getLogger().fine("update-checker: github-repo vacío o inválido ('" + repo + "'); comprobación omitida.");
                 return;
@@ -207,7 +220,7 @@ public final class UpdateChecker implements Listener {
         plugin.getLogger().warning("   Nueva versión     : " + result.latest());
         plugin.getLogger().warning("   Descarga          : " + result.url());
         plugin.getLogger().warning("============================================================");
-        if (plugin.getConfig().getBoolean("update-checker.notify-admins-on-join", true)) {
+        if (flag("update-checker.notify-admins-on-join")) {
             for (Player player : Bukkit.getOnlinePlayers()) {
                 notify(player, result);
             }
@@ -225,8 +238,8 @@ public final class UpdateChecker implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onJoin(PlayerJoinEvent event) {
         Result result = available;
-        if (result == null || !plugin.getConfig().getBoolean("update-checker.enabled", true)
-                || !plugin.getConfig().getBoolean("update-checker.notify-admins-on-join", true)) {
+        if (result == null || !flag("update-checker.enabled")
+                || !flag("update-checker.notify-admins-on-join")) {
             return;
         }
         Player player = event.getPlayer();
