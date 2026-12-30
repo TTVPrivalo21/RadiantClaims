@@ -12,6 +12,7 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.data.Directional;
+import org.bukkit.entity.AreaEffectCloud;
 import org.bukkit.entity.Enemy;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EnderDragon;
@@ -38,6 +39,7 @@ import org.bukkit.event.block.BlockPistonRetractEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.BlockSpreadEvent;
 import org.bukkit.event.block.LeavesDecayEvent;
+import org.bukkit.event.entity.AreaEffectCloudApplyEvent;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -45,9 +47,11 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.entity.EntityInteractEvent;
 import org.bukkit.event.entity.EntityPlaceEvent;
+import org.bukkit.event.entity.PotionSplashEvent;
 import org.bukkit.event.hanging.HangingBreakByEntityEvent;
 import org.bukkit.event.hanging.HangingBreakEvent;
 import org.bukkit.event.hanging.HangingPlaceEvent;
+import org.bukkit.event.inventory.InventoryMoveItemEvent;
 import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerBucketFillEvent;
@@ -59,8 +63,12 @@ import org.bukkit.event.vehicle.VehicleDestroyEvent;
 import org.bukkit.event.world.StructureGrowEvent;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectTypeCategory;
 import org.bukkit.projectiles.ProjectileSource;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
@@ -152,6 +160,9 @@ public final class ProtectionListener implements Listener {
             if (shooter instanceof Player player) {
                 return player;
             }
+        }
+        if (entity instanceof AreaEffectCloud cloud && cloud.getSource() instanceof Player player) {
+            return player;
         }
         if (entity instanceof org.bukkit.entity.TNTPrimed tnt && tnt.getSource() instanceof Player player) {
             return player;
@@ -341,17 +352,61 @@ public final class ProtectionListener implements Listener {
 
     // ── entities ──
 
+    private boolean pvpDenied(Player attacker, Player target) {
+        if (attacker.equals(target)) {
+            return false;
+        }
+        Claim at = plugin.claims().at(target.getLocation());
+        Claim from = plugin.claims().at(attacker.getLocation());
+        return (at != null && !flag(at, ClaimFlag.PVP)) || (from != null && !flag(from, ClaimFlag.PVP));
+    }
+
+    private static boolean harmful(Collection<PotionEffect> effects) {
+        for (PotionEffect effect : effects) {
+            if (effect.getType().getCategory() == PotionEffectTypeCategory.HARMFUL) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Poison, slowness... are not damage events: harmful splash potions are filtered here. */
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onSplash(PotionSplashEvent event) {
+        if (!(event.getPotion().getShooter() instanceof Player attacker) || !harmful(event.getPotion().getEffects())) {
+            return;
+        }
+        for (org.bukkit.entity.LivingEntity entity : new ArrayList<>(event.getAffectedEntities())) {
+            if (entity instanceof Player target && pvpDenied(attacker, target)) {
+                event.setIntensity(target, 0);
+            }
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onCloud(AreaEffectCloudApplyEvent event) {
+        AreaEffectCloud cloud = event.getEntity();
+        if (!(cloud.getSource() instanceof Player attacker)) {
+            return;
+        }
+        List<PotionEffect> effects = new ArrayList<>(cloud.getCustomEffects());
+        if (cloud.getBasePotionType() != null) {
+            effects.addAll(cloud.getBasePotionType().getPotionEffects());
+        }
+        if (harmful(effects)) {
+            event.getAffectedEntities().removeIf(entity -> entity instanceof Player target && pvpDenied(attacker, target));
+        }
+    }
+
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void onDamage(EntityDamageByEntityEvent event) {
         Entity victim = event.getEntity();
         Player attacker = playerOf(event.getDamager());
         if (victim instanceof Player target) {
-            if (attacker == null || attacker.equals(target)) {
-                return;
+            if (attacker == null && event.getDamageSource().getCausingEntity() instanceof Player causing) {
+                attacker = causing; // end crystals and other explosions a player set off
             }
-            Claim at = plugin.claims().at(target.getLocation());
-            Claim from = plugin.claims().at(attacker.getLocation());
-            if ((at != null && !flag(at, ClaimFlag.PVP)) || (from != null && !flag(from, ClaimFlag.PVP))) {
+            if (attacker != null && pvpDenied(attacker, target)) {
                 event.setCancelled(true);
                 plugin.msg().sendBar(attacker, "pvp-denied");
             }
@@ -523,6 +578,21 @@ public final class ProtectionListener implements Listener {
         if (flag != null && !flag(target, flag)) {
             event.setCancelled(true);
         }
+    }
+
+    /** Hoppers (blocks or minecarts) outside a claim cannot empty its containers through the border. */
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onHopper(InventoryMoveItemEvent event) {
+        Claim source = plugin.claims().at(event.getSource().getLocation());
+        if (source == null) {
+            return;
+        }
+        Claim target = plugin.claims().at(event.getDestination().getLocation());
+        if (target == source || (target != null && target.owner().equals(source.owner()))
+                || flag(source, ClaimFlag.CONTAINER_ACCESS)) {
+            return;
+        }
+        event.setCancelled(true);
     }
 
     private boolean crosses(Block piston, List<Block> blocks, BlockFace direction) {

@@ -25,7 +25,7 @@ asynchronously to SQLite (the default) or YAML.
 | Visuals | `config.yml → visual, holograms` | Particle borders and glowing `BlockDisplay` corners that only the viewer sees, plus an optional `TextDisplay` hologram above each protection block |
 
 ## Installation
-1. Build it (see below) or take `target/RadiantClaims-1.0.0.jar`.
+1. Build it (see below) or take `target/RadiantClaims-1.0.1.jar`.
 2. Drop it into `plugins/` and start the server. It creates `config.yml`, `blocks.yml`, `flags.yml`, `gui.yml` and
    `data/` (`claims.db`, or `claims.yml` + `players.yml` in YAML mode). On updates, new keys are added to your
    existing files automatically. Your values, comments and your own tiers are kept.
@@ -132,9 +132,13 @@ Clicks play a sound and have a short anti-spam cooldown.
 
 ## Building
 ```bash
-./build-local.sh      # Maven if available, otherwise javac --release 21 against ~/.m2 → target/RadiantClaims-1.0.0.jar
+./build-local.sh      # Maven if available, otherwise javac --release 21 against ~/.m2 → target/RadiantClaims-1.0.1.jar
 ./validate-yaml.sh    # offline YAML validation (syntax, tiers, flags, GUI, MiniMessage, keys used in the code)
 ```
+
+## Changes
+- **1.0.1:** with the PvP flag off, end crystals and harmful splash or lingering potions no longer affect other players. Hoppers and hopper minecarts outside a claim can no longer empty its containers (unless the container access flag is on).
+- **1.0.0:** first version.
 
 ## Updates
 On startup, `plugins/RadiantClaims/.last-version` is compared with the jar version, and any upgrade or downgrade is
